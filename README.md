@@ -85,5 +85,7 @@ Ces trois vérifications sont exécutées automatiquement par GitHub Actions
 à chaque push (`.github/workflows/ci.yml`).
 
 ## Équipe
+- Noam Edwards
+- Emmanuel Agbavor
 
 Projet réalisé en binôme dans le cadre d'un cours de développement Python.
