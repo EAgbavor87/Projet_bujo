@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.vscode/
+docs/_build/
+# NB : le dossier logs/ n'est volontairement PAS ignoré, car la consigne
+# demande de rendre les fichiers de logs avec le dépôt.
+*:Zone.Identifier

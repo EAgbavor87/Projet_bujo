@@ -1,0 +1,20 @@
+2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Faire les courses (5b4378f7-d589-448c-a88f-d4fa17e3c864)
+2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Faire les courses', id=5b4378f7)
+2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (191c4398-fab2-4aa8-bc9c-24c8f7cbecf4)
+2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=191c4398)
+2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Idée : cadeau pour Léa (374776ab-8752-4011-95e6-7cc269bd0b72)
+2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Note(name='Idée : cadeau pour Léa', id=374776ab)
+2026-12-16 20:08:00,338 | INFO     | bujo.entries | Tâche 5b4378f7 : TODO -> DONE
+2026-12-16 20:08:00,338 | INFO     | bujo.entries | Tâche 191c4398 : TODO -> MIGRATED
+2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (0bd7852f-11a8-419a-955f-49f2c7bffc66)
+2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=0bd7852f)
+2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Faire les courses (5b07cd88-0e2b-4357-803d-1f15accad66c)
+2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Faire les courses', id=5b07cd88)
+2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (cc10559f-dbd2-4f41-aa14-39705ec4e1e6)
+2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=cc10559f)
+2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Idée : cadeau pour Léa (62e12eed-9462-44d8-9299-e22ed71512b9)
+2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Note(name='Idée : cadeau pour Léa', id=62e12eed)
+2026-12-16 20:24:30,992 | INFO     | bujo.entries | Tâche 5b07cd88 : TODO -> DONE
+2026-12-16 20:24:30,992 | INFO     | bujo.entries | Tâche cc10559f : TODO -> MIGRATED
+2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (6ea725e8-aa34-4e0d-bc16-ba6943f3ca64)
+2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=6ea725e8)
