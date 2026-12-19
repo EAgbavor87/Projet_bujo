@@ -1,12 +1,13 @@
 """Tests unitaires de la classe Journal."""
 
-from datetime import date, timedelta
+from datetime import date, time, timedelta
 
 import pytest
 
 from bujo import (
     EmptyNameError,
     EntryNotFoundError,
+    InvalidDateError,
     InvalidStateTransitionError,
     Journal,
     Note,
@@ -136,3 +137,40 @@ def test_entries_for_day_returns_all_types(journal):
     note = journal.add(Note("Note"))
     journal.add_task("Demain", log_date=date.today() + timedelta(days=1))
     assert journal.entries_for_day(date.today()) == [task, note]
+
+
+def test_add_event(journal):
+    event = journal.add_event("Dentiste", date(2026, 12, 20), time(14, 30))
+    assert journal.get(event.id) is event
+    assert event.event_time == time(14, 30)
+    assert event.log_date == date.today()
+
+
+def test_add_event_without_time(journal):
+    event = journal.add_event("Anniversaire", date(2026, 12, 25))
+    assert event.event_time is None
+
+
+def test_add_event_with_invalid_date_adds_nothing(journal):
+    with pytest.raises(InvalidDateError):
+        journal.add_event("Mauvaise date", "demain")  # type: ignore[arg-type]
+    assert len(journal) == 0
+
+
+def test_add_note(journal):
+    note = journal.add_note("Idée de cadeau", "Un livre")
+    assert journal.get(note.id) is note
+    assert note.description == "Un livre"
+
+
+def test_add_note_with_empty_name_is_refused(journal):
+    with pytest.raises(EmptyNameError):
+        journal.add_note("  ")
+    assert len(journal) == 0
+
+
+def test_three_entry_types_coexist_in_the_same_day(journal):
+    task = journal.add_task("Tâche")
+    event = journal.add_event("Événement", date.today())
+    note = journal.add_note("Note")
+    assert journal.entries_for_day(date.today()) == [task, event, note]

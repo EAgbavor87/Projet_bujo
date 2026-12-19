@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import logging
-from datetime import date
+from datetime import date, time
 
-from bujo.entries import Entry, Task, TaskState
+from bujo.entries import Entry, Event, Note, Task, TaskState
 from bujo.exceptions import (
     EntryNotFoundError,
     InvalidStateTransitionError,
@@ -47,6 +47,33 @@ class Journal:
         task = Task(name, description, log_date)
         self.add(task)
         return task
+
+    def add_event(
+        self,
+        name: str,
+        event_date: date,
+        event_time: time | None = None,
+        description: str = "",
+        log_date: date | None = None,
+    ) -> Event:
+        """Crée un événement (date obligatoire, heure facultative) et l'ajoute.
+
+        :raises InvalidDateError: si ``event_date`` n'est pas une date.
+        """
+        event = Event(name, event_date, event_time, description, log_date)
+        self.add(event)
+        return event
+
+    def add_note(
+        self,
+        name: str,
+        description: str = "",
+        log_date: date | None = None,
+    ) -> Note:
+        """Crée une note (dans le log du jour par défaut) et l'ajoute."""
+        note = Note(name, description, log_date)
+        self.add(note)
+        return note
 
     # --- Lecture ----------------------------------------------------------
     def get(self, entry_id: str) -> Entry:
