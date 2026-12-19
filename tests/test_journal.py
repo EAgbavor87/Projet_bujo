@@ -138,6 +138,7 @@ def test_entries_for_day_returns_all_types(journal):
     journal.add_task("Demain", log_date=date.today() + timedelta(days=1))
     assert journal.entries_for_day(date.today()) == [task, note]
 
+
 def test_add_event(journal):
     event = journal.add_event("Dentiste", date(2026, 12, 20), time(14, 30))
     assert journal.get(event.id) is event
