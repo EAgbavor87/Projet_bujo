@@ -1,20 +1,13 @@
-2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Faire les courses (5b4378f7-d589-448c-a88f-d4fa17e3c864)
-2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Faire les courses', id=5b4378f7)
-2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (191c4398-fab2-4aa8-bc9c-24c8f7cbecf4)
-2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=191c4398)
-2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Idée : cadeau pour Léa (374776ab-8752-4011-95e6-7cc269bd0b72)
-2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Note(name='Idée : cadeau pour Léa', id=374776ab)
-2026-12-16 20:08:00,338 | INFO     | bujo.entries | Tâche 5b4378f7 : TODO -> DONE
-2026-12-16 20:08:00,338 | INFO     | bujo.entries | Tâche 191c4398 : TODO -> MIGRATED
-2026-12-16 20:08:00,338 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (0bd7852f-11a8-419a-955f-49f2c7bffc66)
-2026-12-16 20:08:00,338 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=0bd7852f)
-2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Faire les courses (5b07cd88-0e2b-4357-803d-1f15accad66c)
-2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Faire les courses', id=5b07cd88)
-2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (cc10559f-dbd2-4f41-aa14-39705ec4e1e6)
-2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=cc10559f)
-2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Idée : cadeau pour Léa (62e12eed-9462-44d8-9299-e22ed71512b9)
-2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Note(name='Idée : cadeau pour Léa', id=62e12eed)
-2026-12-16 20:24:30,992 | INFO     | bujo.entries | Tâche 5b07cd88 : TODO -> DONE
-2026-12-16 20:24:30,992 | INFO     | bujo.entries | Tâche cc10559f : TODO -> MIGRATED
-2026-12-16 20:24:30,992 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (6ea725e8-aa34-4e0d-bc16-ba6943f3ca64)
-2026-12-16 20:24:30,992 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=6ea725e8)
+2026-12-19 20:29:00,277 | DEBUG    | bujo.entries | Entrée créée : Faire les courses (4e59577f-fcdc-4e25-9d6e-211c848c57ef)
+2026-12-19 20:29:00,277 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Faire les courses', id=4e59577f)
+2026-12-19 20:29:00,277 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (b58bee84-23ac-4273-82be-3bf204aa524a)
+2026-12-19 20:29:00,277 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=b58bee84)
+2026-12-19 20:29:00,277 | DEBUG    | bujo.entries | Entrée créée : Rendez-vous dentiste (d5f393b3-55ec-4e53-8643-ebbad5e44f45)
+2026-12-19 20:29:00,277 | INFO     | bujo.journal | Entrée ajoutée : Event(name='Rendez-vous dentiste', id=d5f393b3)
+2026-12-19 20:29:00,277 | DEBUG    | bujo.entries | Entrée créée : Idée : cadeau pour Léa (332f33b1-20fd-4685-83af-dc2a1ef694ae)
+2026-12-19 20:29:00,277 | INFO     | bujo.journal | Entrée ajoutée : Note(name='Idée : cadeau pour Léa', id=332f33b1)
+2026-12-19 20:29:00,277 | INFO     | bujo.entries | Tâche 4e59577f : TODO -> DONE
+2026-12-19 20:29:00,277 | INFO     | bujo.entries | Tâche b58bee84 : TODO -> MIGRATED
+2026-12-19 20:29:00,277 | DEBUG    | bujo.entries | Entrée créée : Rendre le projet Python (af5a12eb-313f-4724-8685-1fcf7979657b)
+2026-12-19 20:29:00,277 | INFO     | bujo.journal | Entrée ajoutée : Task(name='Rendre le projet Python', id=af5a12eb)
+2026-12-19 20:29:00,277 | ERROR    | bujo.journal | Entrée introuvable : identifiant-inexistant
