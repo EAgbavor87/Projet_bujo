@@ -137,3 +137,15 @@ Toutes les exceptions héritent de `BujoError` :
 | `InvalidDateError` | Une date est invalide ou antérieure à celle attendue |
 | `EntryNotFoundError` | Aucune entrée ne porte cet identifiant |
 | `InvalidStateTransitionError` | Changement d'état interdit (terminer une tâche abandonnée, migrer une note) |
+
+## Choix de conception
+
+ **Identifiant unique (UUID)** : deux tâches peuvent avoir le même nom, le nom ne peut donc pas servir de clé.
+ **Journal = dictionnaire `id -> entrée`** : retrouver une entrée est immédiat.
+ **`Entry` est abstraite** : chaque type d'entrée fournit son propre `symbol` (polymorphisme), et on ne peut pas créer une entrée « générique ».
+ **Encapsulation** : les attributs sont privés et exposés par des propriétés. L'état d'une tâche ne change que par ses méthodes, qui vérifient la règle.
+ **Table de transitions** (`ALLOWED_TRANSITIONS`) : les règles du cycle de vie sont écrites à un seul endroit, lisible d'un coup d'œil, plutôt que dans des `if` dispersés.
+ **Migrer crée une nouvelle tâche** : comme dans le vrai Bullet Journal, l'ancienne reste marquée « migrée » et la nouvelle garde sa trace dans `origin_id`.
+ **Exceptions dédiées** héritant de `BujoError` : l'utilisateur peut les attraper toutes d'un coup, ou une par une.
+ **Journaux d'exécution** : la bibliothèque ne configure jamais les journaux seule (bonne pratique) ; c'est l'application qui appelle `setup_logging`.
+ **Qualité** : tests pytest avec une couverture d'au moins 90 %, style PEP 8 avec flake8, docstrings vérifiées par interrogate, le tout contrôlé par la CI.
