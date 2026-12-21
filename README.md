@@ -90,3 +90,50 @@ Ces trois vérifications sont exécutées automatiquement par GitHub Actions
 - Emmanuel Agbavor
 
 Projet réalisé en binôme dans le cadre d'un cours de développement Python.
+
+## API
+
+### Entrées (`bujo.entries`)
+
+| Classe | Rôle | Éléments principaux |
+| --- | --- | --- |
+| `Entry` | Classe de base abstraite : identifiant unique, nom, description, dates | `id`, `name`, `description`, `created_at`, `log_date`, `symbol` |
+| `Task` | Tâche avec un état (`TaskState`) | `state`, `complete()`, `abandon()`, `migrate(date)`, `schedule(date)`, `origin_id`, `scheduled_for` |
+| `Event` | Événement daté, avec une heure facultative | `event_date`, `event_time` |
+| `Note` | Information à retenir, sans état | |
+
+### Journal (`bujo.journal.Journal`)
+
+| Méthode | Effet |
+| --- | --- |
+| `add(entry)` | Ajoute une entrée déjà construite |
+| `add_task(name, description, log_date)` | Crée et ajoute une tâche |
+| `add_event(name, event_date, event_time, description, log_date)` | Crée et ajoute un événement |
+| `add_note(name, description, log_date)` | Crée et ajoute une note |
+| `get(entry_id)` | Renvoie une entrée, ou lève `EntryNotFoundError` |
+| `remove(entry_id)` | Supprime une entrée |
+| `pending_tasks(log_date)` | Liste les tâches à faire (d'un jour si précisé) |
+| `entries_for_day(log_date)` | Liste toutes les entrées d'un jour |
+| `complete_task(id)` / `abandon_task(id)` | Termine ou abandonne une tâche |
+| `migrate_task(id, date)` | Migre une tâche vers une date ultérieure |
+| `schedule_task(id, date)` | Planifie une tâche dans le journal du futur (Future Log) |
+
+### Affichage (`bujo.display`)
+
+| Fonction | Effet |
+| --- | --- |
+| `legend()` | Renvoie la clé des symboles |
+| `format_entry(entry)` | Met en forme une entrée avec son symbole |
+| `format_entries(entries)` | Met en forme plusieurs entrées, une par ligne |
+
+### Journaux d'exécution et erreurs
+
+`setup_logging(dossier)` crée `debug.log` (tout) et `error.log` (erreurs seulement).
+Toutes les exceptions héritent de `BujoError` :
+
+| Exception | Quand |
+| --- | --- |
+| `EmptyNameError` | Le nom d'une entrée est vide |
+| `InvalidDateError` | Une date est invalide ou antérieure à celle attendue |
+| `EntryNotFoundError` | Aucune entrée ne porte cet identifiant |
+| `InvalidStateTransitionError` | Changement d'état interdit (terminer une tâche abandonnée, migrer une note) |
