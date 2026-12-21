@@ -119,3 +119,19 @@ Projet réalisé en binôme dans le cadre d'un cours de développement Python.
 ### Journaux d'exécution et exceptions
 - `setup_logging` : configure les journaux d'exécution (fichiers `logs/debug.log` et `logs/error.log`).
 - Exceptions personnalisées : elles héritent toutes de `BujoError`.
+
+## Choix de conception
+
+- **Identifiant unique (UUID)** plutôt que le nom : deux tâches peuvent avoir le même nom.
+- **Table de transitions autorisées** plutôt que des `if` éparpillés : les changements de statut permis sont décrits en un seul endroit, plus simple à lire et à tester.
+- **Migrer crée une nouvelle tâche** liée par `origin_id`, comme dans le vrai Bullet Journal : on garde la trace de l'ancienne tâche.
+- **`Entry` est abstraite** et **les exceptions héritent de `BujoError`** : on peut attraper toutes les erreurs de la bibliothèque d'un coup.
+- **La bibliothèque ne configure jamais les logs toute seule** : c'est à l'application qui l'utilise d'appeler `setup_logging`.
+
+## Choix de conception
+
+- **Identifiant unique (UUID)** plutôt que le nom : deux tâches peuvent avoir le même nom.
+- **Table de transitions autorisées** plutôt que des `if` éparpillés : les changements de statut permis sont décrits en un seul endroit, plus simple à lire et à tester.
+- **Migrer crée une nouvelle tâche** liée par `origin_id`, comme dans le vrai Bullet Journal : on garde la trace de l'ancienne tâche.
+- **`Entry` est abstraite** et **les exceptions héritent de `BujoError`** : on peut attraper toutes les erreurs de la bibliothèque d'un coup.
+- **La bibliothèque ne configure jamais les logs toute seule** : c'est à l'application qui l'utilise d'appeler `setup_logging`.
