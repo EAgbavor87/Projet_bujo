@@ -1,6 +1,6 @@
 """Tests unitaires du modèle des entrées."""
 
-from datetime import date, time
+from datetime import date, datetime, time
 
 import pytest
 
@@ -149,3 +149,15 @@ def test_cannot_schedule_an_abandoned_task():
     task.abandon()
     with pytest.raises(InvalidStateTransitionError):
         task.schedule(date(2027, 1, 1))
+
+
+def test_created_at_is_recent_and_read_only():
+    before = datetime.now()
+    task = Task("Tâche")
+    assert before <= task.created_at <= datetime.now()
+    with pytest.raises(AttributeError):
+        task.created_at = datetime.now()  # type: ignore[misc]
+
+
+def test_repr_shows_type_and_name():
+    assert repr(Task("Courses")).startswith("Task(name='Courses'")
