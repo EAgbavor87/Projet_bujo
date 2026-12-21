@@ -76,9 +76,10 @@ avoir le même nom, et une tâche migrée garde la trace de son origine
 ## Qualité du code
 
 ```bash
-pytest                                   # tests unitaires
-flake8 .                                 # style PEP 8
-interrogate -v --fail-under 100 bujo     # docstrings partout
+pytest                                          # tests unitaires
+pytest --cov=bujo --cov-fail-under=90           # couverture (au moins 90 %)
+flake8 .                                        # style PEP 8
+interrogate -v --fail-under 100 bujo demo.py    # docstrings partout
 ```
 
 Ces trois vérifications sont exécutées automatiquement par GitHub Actions

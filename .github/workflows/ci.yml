@@ -26,5 +26,6 @@ jobs:
       - name: Vérifier les docstrings (interrogate)
         run: interrogate -v --fail-under 100 bujo demo.py
 
-      - name: Lancer les tests (pytest)
-        run: pytest
+      - name: Lancer les tests avec couverture (pytest-cov)
+        run: pytest --cov=bujo --cov-report=term-missing --cov-fail-under=90
+
