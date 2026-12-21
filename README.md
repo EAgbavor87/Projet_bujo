@@ -90,3 +90,32 @@ Ces trois vérifications sont exécutées automatiquement par GitHub Actions
 - Emmanuel Agbavor
 
 Projet réalisé en binôme dans le cadre d'un cours de développement Python.
+
+## Interface de programmation (API)
+
+### Entrées : `Task`, `Event`, `Note`
+- `Entry` : classe abstraite commune, chaque entrée possède un identifiant unique.
+- `Task` : une tâche à faire, dont l'état évolue au fil du temps.
+  - `complete()` : marque la tâche comme terminée.
+  - `abandon()` : marque la tâche comme abandonnée.
+  - `migrate()` : reporte la tâche en créant une nouvelle tâche liée à l'ancienne.
+  - `schedule()` : planifie la tâche à une date donnée.
+- `Event` : un événement rattaché à une date.
+- `Note` : une simple note.
+
+### Le journal : `Journal`
+- `add_task`, `add_event`, `add_note` : ajoutent une entrée au journal.
+- `get` : retrouve une entrée grâce à son identifiant.
+- `remove` : supprime une entrée.
+- `pending_tasks` : liste les tâches encore à faire.
+- `entries_for_day` : liste les entrées d'un jour donné.
+- `complete_task`, `abandon_task`, `migrate_task`, `schedule_task` : appliquent à une tâche du journal le changement d'état correspondant.
+
+### Affichage
+- `legend` : affiche la légende des symboles.
+- `format_entry` : met en forme une entrée.
+- `format_entries` : met en forme une liste d'entrées.
+
+### Journaux d'exécution et exceptions
+- `setup_logging` : configure les journaux d'exécution (fichiers `logs/debug.log` et `logs/error.log`).
+- Exceptions personnalisées : elles héritent toutes de `BujoError`.
