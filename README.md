@@ -90,3 +90,67 @@ Ces trois vérifications sont exécutées automatiquement par GitHub Actions
 - Emmanuel Agbavor
 
 Projet réalisé en binôme dans le cadre d'un cours de développement Python.
+
+## API
+
+### Entrées (`bujo.entries`)
+
+| Classe | Rôle | Éléments principaux |
+| --- | --- | --- |
+| `Entry` | Classe de base abstraite : identifiant unique, nom, description, dates | `id`, `name`, `description`, `created_at`, `log_date`, `symbol` |
+| `Task` | Tâche avec un état (`TaskState`) | `state`, `complete()`, `abandon()`, `migrate(date)`, `schedule(date)`, `origin_id`, `scheduled_for` |
+| `Event` | Événement daté, avec une heure facultative | `event_date`, `event_time` |
+| `Note` | Information à retenir, sans état | |
+
+### Journal (`bujo.journal.Journal`)
+
+| Méthode | Effet |
+| --- | --- |
+| `add(entry)` | Ajoute une entrée déjà construite |
+| `add_task(name, description, log_date)` | Crée et ajoute une tâche |
+| `add_event(name, event_date, event_time, description, log_date)` | Crée et ajoute un événement |
+| `add_note(name, description, log_date)` | Crée et ajoute une note |
+| `get(entry_id)` | Renvoie une entrée, ou lève `EntryNotFoundError` |
+| `remove(entry_id)` | Supprime une entrée |
+| `pending_tasks(log_date)` | Liste les tâches à faire (d'un jour si précisé) |
+| `entries_for_day(log_date)` | Liste toutes les entrées d'un jour |
+| `complete_task(id)` / `abandon_task(id)` | Termine ou abandonne une tâche |
+| `migrate_task(id, date)` | Migre une tâche vers une date ultérieure |
+| `schedule_task(id, date)` | Planifie une tâche dans le journal du futur (Future Log) |
+
+### Affichage (`bujo.display`)
+
+| Fonction | Effet |
+| --- | --- |
+| `legend()` | Renvoie la clé des symboles |
+| `format_entry(entry)` | Met en forme une entrée avec son symbole |
+| `format_entries(entries)` | Met en forme plusieurs entrées, une par ligne |
+
+### Journaux d'exécution et erreurs
+
+`setup_logging(dossier)` crée `debug.log` (tout) et `error.log` (erreurs seulement).
+Toutes les exceptions héritent de `BujoError` :
+
+| Exception | Quand |
+| --- | --- |
+| `EmptyNameError` | Le nom d'une entrée est vide |
+| `InvalidDateError` | Une date est invalide ou antérieure à celle attendue |
+| `EntryNotFoundError` | Aucune entrée ne porte cet identifiant |
+| `InvalidStateTransitionError` | Changement d'état interdit (terminer une tâche abandonnée, migrer une note) |
+
+## Choix de conception
+
+- **Identifiant unique (UUID)** : deux tâches peuvent avoir le même nom, le nom ne peut donc pas servir de clé.
+- **Journal = dictionnaire `id -> entrée`** : retrouver une entrée est immédiat.
+- **`Entry` est abstraite** : chaque type d'entrée fournit son propre `symbol` (polymorphisme), et on ne peut pas créer une entrée « générique ».
+- **Encapsulation** : les attributs sont privés et exposés par des propriétés. L'état d'une tâche ne change que par ses méthodes, qui vérifient la règle.
+- **Table de transitions** (`ALLOWED_TRANSITIONS`) : les règles du cycle de vie sont écrites à un seul endroit, lisible d'un coup d'œil, plutôt que dans des `if` dispersés.
+- **Migrer crée une nouvelle tâche** : comme dans le vrai Bullet Journal, l'ancienne reste marquée « migrée » et la nouvelle garde sa trace dans `origin_id`.
+- **Exceptions dédiées** héritant de `BujoError` : l'utilisateur peut les attraper toutes d'un coup, ou une par une.
+- **Journaux d'exécution** : la bibliothèque ne configure jamais les journaux seule (bonne pratique) ; c'est l'application qui appelle `setup_logging`.
+- **Qualité** : tests pytest avec une couverture d'au moins 90 %, style PEP 8 avec flake8, docstrings vérifiées par interrogate, le tout contrôlé par la CI.
+
+## Conventions de travail
+
+- Messages de commit en français, avec un préfixe : `feat:`, `fix:`, `docs:`, `test:`, `ci:`.
+- Une branche par fonctionnalité (`feature/...`, `docs/...`), une Pull Request relue par l'autre, et une CI verte avant de fusionner.
