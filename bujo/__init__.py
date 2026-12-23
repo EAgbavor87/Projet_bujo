@@ -2,7 +2,7 @@
 
 import logging
 
-from bujo.entries import Entry, Event, Note, Task, TaskState
+from bujo.entries import Entry, Event, Note, Signifier, Task, TaskState
 from bujo.exceptions import (
     BujoError,
     EmptyNameError,
@@ -23,6 +23,7 @@ __all__ = [
     "Event",
     "Note",
     "TaskState",
+    "Signifier",
     "Journal",
     "setup_logging",
     "BujoError",
