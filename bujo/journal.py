@@ -30,6 +30,11 @@ class Journal:
         """Nombre total d'entrées dans le journal."""
         return len(self._entries)
 
+    @property
+    def entries(self) -> list[Entry]:
+        """Copie de la liste de toutes les entrées, dans l'ordre d'ajout."""
+        return list(self._entries.values())
+
     # --- Ajout ------------------------------------------------------------
     def add(self, entry: Entry) -> Entry:
         """Ajoute une entrée déjà construite et la renvoie."""
