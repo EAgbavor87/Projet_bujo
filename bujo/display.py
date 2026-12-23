@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from bujo.entries import Entry, Event, Task, TaskState
+from bujo.entries import Entry, Event, Signifier, Task, TaskState
 
 # La « clé » du Bullet Journal : la légende des symboles utilisés.
 SYMBOLS_KEY: dict[str, str] = {
@@ -15,6 +15,8 @@ SYMBOLS_KEY: dict[str, str] = {
     "~": "Tâche abandonnée (texte barré)",
     "○": "Événement",
     "–": "Note",
+    "*": "Signifiant : priorité (placé devant le symbole)",
+    "!": "Signifiant : idée (placé devant le symbole)",
 }
 
 
@@ -29,15 +31,18 @@ def _strike(text: str) -> str:
 
 
 def format_entry(entry: Entry) -> str:
-    """Met en forme une entrée : ``<symbole> <nom>``.
+    """Met en forme une entrée : ``[signifiants] <symbole> <nom>``.
 
-    Les tâches abandonnées sont barrées, et les événements affichent
-    leur date (et leur heure si elle existe).
+    Les signifiants (``*``, ``!``) précèdent le symbole. Les tâches
+    abandonnées sont barrées, et les événements affichent leur date
+    (et leur heure si elle existe).
     """
     name = entry.name
     if isinstance(entry, Task) and entry.state is TaskState.ABANDONED:
         name = _strike(name)
-    line = f"{entry.symbol} {name}"
+    marks = "".join(sig.value for sig in Signifier if sig in entry.signifiers)
+    lead = f"{marks} " if marks else ""
+    line = f"{lead}{entry.symbol} {name}"
     if isinstance(entry, Event):
         line += f" ({entry.event_date:%d/%m/%Y}"
         if entry.event_time is not None:
