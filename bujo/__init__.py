@@ -23,6 +23,7 @@ __all__ = [
     "Event",
     "Note",
     "TaskState",
+    "Signifier",
     "Journal",
     "setup_logging",
     "BujoError",
@@ -31,5 +32,3 @@ __all__ = [
     "InvalidDateError",
     "InvalidStateTransitionError",
 ]
-
-

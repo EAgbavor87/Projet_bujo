@@ -104,12 +104,6 @@ class Entry(ABC):
         """Date du log auquel l'entrée appartient."""
         return self._log_date
 
-    # --- Signifiants : modifiables mais toujours validés ------------------
-    @property
-    def signifiers(self) -> set[Signifier]:
-        """Signifiants de l'entrée."""
-        return self._signifiers
-
     # --- Signifiants (priorité, idée) -------------------------------------
     @property
     def signifiers(self) -> frozenset[Signifier]:
