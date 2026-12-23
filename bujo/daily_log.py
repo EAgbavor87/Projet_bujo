@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import date, time
+import logging
+from datetime import date, time, timedelta
 
 from bujo.display import format_entries
 from bujo.entries import Entry, Event, Note, Task
 from bujo.exceptions import InvalidDateError
 from bujo.journal import Journal
+
+logger = logging.getLogger(__name__)
 
 
 class DailyLog:
@@ -59,6 +62,32 @@ class DailyLog:
         return self._journal.add_event(
             name, self._day, event_time, description, self._day
         )
+
+    def migrate_pending(self, target: date | None = None) -> list[Task]:
+        """Migre les tâches non terminées de ce jour vers un autre jour.
+
+        :param target: jour d'arrivée (le lendemain par défaut).
+        :returns: les nouvelles tâches créées.
+        :raises InvalidDateError: si ``target`` n'est pas une date
+            postérieure à ce jour.
+        """
+        if target is None:
+            target = self._day + timedelta(days=1)
+        if not isinstance(target, date) or target <= self._day:
+            raise InvalidDateError(
+                f"Le jour d'arrivée doit être postérieur au {self._day}."
+            )
+        migrated = [
+            self._journal.migrate_task(task.id, target)
+            for task in self.pending_tasks()
+        ]
+        logger.info(
+            "Migration de %d tâche(s) du %s vers le %s",
+            len(migrated),
+            self._day,
+            target,
+        )
+        return migrated
 
     def render(self) -> str:
         """Affiche le log : un titre, puis les entrées avec leurs symboles."""
