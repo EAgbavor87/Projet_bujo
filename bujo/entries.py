@@ -27,6 +27,13 @@ class TaskState(Enum):
     ABANDONED = "~"
 
 
+class Signifier(Enum):
+    """Signifiants : des marques placées devant le symbole d'une entrée."""
+
+    PRIORITY = "*"
+    IDEA = "!"
+
+
 # Table des transitions autorisées : état actuel -> états atteignables.
 # Une tâche "à faire" peut aller partout ; les autres états sont finaux.
 # (En Bullet Journal, migrer crée une *nouvelle* tâche à la nouvelle date,
@@ -71,6 +78,7 @@ class Entry(ABC):
         self.description: str = description
         self._created_at: datetime = datetime.now()
         self._log_date: date = log_date if log_date is not None else date.today()
+        self._signifiers: set[Signifier] = set()
         logger.debug("Entrée créée : %s (%s)", self._name, self._id)
 
     @staticmethod
@@ -95,6 +103,31 @@ class Entry(ABC):
     def log_date(self) -> date:
         """Date du log auquel l'entrée appartient."""
         return self._log_date
+
+    # --- Signifiants : modifiables mais toujours validés ------------------
+    @property
+    def signifiers(self) -> set[Signifier]:
+        """Signifiants de l'entrée."""
+        return self._signifiers
+
+    # --- Signifiants (priorité, idée) -------------------------------------
+    @property
+    def signifiers(self) -> frozenset[Signifier]:
+        """Signifiants actuels de l'entrée (copie en lecture seule)."""
+        return frozenset(self._signifiers)
+
+    def add_signifier(self, signifier: Signifier) -> None:
+        """Ajoute un signifiant (sans effet s'il est déjà présent).
+
+        :raises TypeError: si ``signifier`` n'est pas un :class:`Signifier`.
+        """
+        if not isinstance(signifier, Signifier):
+            raise TypeError("Un signifiant doit être un objet Signifier.")
+        self._signifiers.add(signifier)
+
+    def remove_signifier(self, signifier: Signifier) -> None:
+        """Retire un signifiant (sans effet s'il est absent)."""
+        self._signifiers.discard(signifier)
 
     # --- Nom : modifiable mais toujours validé ---------------------------
     @property
@@ -209,6 +242,7 @@ class Task(Entry):
         self._transition(TaskState.MIGRATED)
         new_task = Task(self._name, self.description, new_log_date)
         new_task._origin_id = self._id
+        new_task._signifiers = set(self._signifiers)
         return new_task
 
     def schedule(self, target_date: date) -> None:

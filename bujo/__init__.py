@@ -2,7 +2,7 @@
 
 import logging
 
-from bujo.entries import Entry, Event, Note, Task, TaskState
+from bujo.entries import Entry, Event, Note, Signifier, Task, TaskState
 from bujo.exceptions import (
     BujoError,
     EmptyNameError,
@@ -31,3 +31,5 @@ __all__ = [
     "InvalidDateError",
     "InvalidStateTransitionError",
 ]
+
+
