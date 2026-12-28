@@ -106,6 +106,3 @@ def test_monthly_migration_of_empty_month(journal):
 def test_monthly_migration_after_last_supported_month_is_refused(journal):
     with pytest.raises(InvalidDateError):
         MonthlyLog(journal, 9999, 12).migrate_pending()
-
-
-

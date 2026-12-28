@@ -125,4 +125,3 @@ class MonthlyLog:
             lines.append(line)
         lines += ["", "Tâches du mois :", format_entries(self.tasks)]
         return "\n".join(lines)
-    
