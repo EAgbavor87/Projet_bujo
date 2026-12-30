@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import date, time
 
 from bujo.display import format_entries
 from bujo.entries import Event, Task, TaskState
 from bujo.exceptions import InvalidDateError
 from bujo.journal import Journal
+
+logger = logging.getLogger(__name__)
 
 MONTH_NAMES: tuple[str, ...] = (
     "janvier", "février", "mars", "avril", "mai", "juin",
@@ -82,6 +85,32 @@ class MonthlyLog:
         return sorted(
             events, key=lambda e: (e.event_date, e.event_time or time.min)
         )
+
+    def migrate_pending(self) -> list[Task]:
+        """Migre les tâches non terminées vers le 1er du mois suivant.
+
+        :returns: les nouvelles tâches créées.
+        :raises InvalidDateError: s'il n'existe pas de mois suivant.
+        """
+        if self._month == 12:
+            year, month = self._year + 1, 1
+        else:
+            year, month = self._year, self._month + 1
+        try:
+            target = date(year, month, 1)
+        except ValueError:
+            raise InvalidDateError("Il n'y a pas de mois suivant.") from None
+        migrated = [
+            self._journal.migrate_task(task.id, target)
+            for task in self.pending_tasks()
+        ]
+        logger.info(
+            "Migration de %d tâche(s) de %s vers le %s",
+            len(migrated),
+            self.name,
+            target,
+        )
+        return migrated
 
     def render(self) -> str:
         """Affiche le log : le calendrier du mois, puis ses tâches."""

@@ -6,6 +6,7 @@ import pytest
 
 from bujo import InvalidDateError, Journal, Signifier, TaskState
 from bujo.daily_log import DailyLog
+from bujo.monthly_log import MonthlyLog
 
 DAY = date(2026, 12, 21)
 
@@ -79,3 +80,29 @@ def test_task_can_keep_migrating_day_after_day(journal):
     assert second_task.state is TaskState.MIGRATED
     assert third_task.log_date == date(2026, 12, 23)
     assert third_task.origin_id == second_task.id
+
+
+def test_monthly_migration_goes_to_first_day_of_next_month(journal):
+    todo = journal.add_task("À faire", log_date=date(2026, 6, 10))
+    done = journal.add_task("Fait", log_date=date(2026, 6, 12))
+    journal.complete_task(done.id)
+    (new_task,) = MonthlyLog(journal, 2026, 6).migrate_pending()
+    assert todo.state is TaskState.MIGRATED
+    assert new_task.log_date == date(2026, 7, 1)
+    assert MonthlyLog(journal, 2026, 6).pending_tasks() == []
+    assert MonthlyLog(journal, 2026, 7).pending_tasks() == [new_task]
+
+
+def test_monthly_migration_from_december_goes_to_january(journal):
+    journal.add_task("Résolution", log_date=date(2026, 12, 30))
+    (new_task,) = MonthlyLog(journal, 2026, 12).migrate_pending()
+    assert new_task.log_date == date(2027, 1, 1)
+
+
+def test_monthly_migration_of_empty_month(journal):
+    assert MonthlyLog(journal, 2026, 6).migrate_pending() == []
+
+
+def test_monthly_migration_after_last_supported_month_is_refused(journal):
+    with pytest.raises(InvalidDateError):
+        MonthlyLog(journal, 9999, 12).migrate_pending()
