@@ -44,6 +44,51 @@ print(format_entries(journal.entries_for_day(date.today())))
 
 Un scénario complet est fourni : `python demo.py`.
 
+### Signifiants (`bujo.entries.Signifier`)
+
+`Signifier.PRIORITY` (`*`) et `Signifier.IDEA` (`!`). Sur toute entrée :
+`add_signifier(s)`, `remove_signifier(s)` et la propriété `signifiers` (lecture seule).
+Une tâche migrée garde ses signifiants.
+
+### Daily Log (`bujo.daily_log.DailyLog`)
+
+| Méthode | Effet |
+| --- | --- |
+| `DailyLog(journal, jour)` | Vue du journal sur un jour (aujourd'hui par défaut) |
+| `add_task`, `add_note`, `add_event` | Ajoutent une entrée à ce jour |
+| `entries`, `pending_tasks()` | Entrées du jour, tâches à faire |
+| `migrate_pending(jour)` | Migre les tâches non terminées (le lendemain par défaut) |
+| `render()` | Titre daté puis entrées avec leurs symboles |
+
+### Monthly Log (`bujo.monthly_log.MonthlyLog`)
+
+| Méthode | Effet |
+| --- | --- |
+| `MonthlyLog(journal, année, mois)` | Vue du journal sur un mois |
+| `calendar` | Événements du mois triés par date puis par heure |
+| `tasks`, `pending_tasks()` | Tâches du mois, tâches à faire |
+| `migrate_pending()` | Migre les tâches non terminées vers le 1er du mois suivant |
+| `render()` | Calendrier puis tâches du mois |
+
+**Daily Log, Monthly Log et migration**
+
+```python
+from datetime import time
+
+from bujo import Journal, Signifier
+from bujo.daily_log import DailyLog
+from bujo.monthly_log import MonthlyLog
+
+journal = Journal()
+log = DailyLog(journal)                      # le journal d'aujourd'hui
+projet = log.add_task("Rendre le projet")
+projet.add_signifier(Signifier.PRIORITY)     # affiché : * • Rendre le projet
+log.add_event("Dentiste", time(14, 30))
+
+print(log.render())
+log.migrate_pending()                        # tâches non terminées -> demain
+print(MonthlyLog(journal, 2026, 12).render())
+
 ## Les symboles du rapid logging
 
 | Symbole | Signification |
@@ -55,6 +100,8 @@ Un scénario complet est fourni : `python demo.py`.
 | ~ | Tâche abandonnée (texte barré) |
 | ○ | Événement |
 | – | Note |
+| * | Signifiant : priorité (placé devant le symbole) |
+| ! | Signifiant : idée (placé devant le symbole) |
 
 ## Structure du projet
 
@@ -67,6 +114,8 @@ bujo/
   logging_config.py  Logs : debug.log et error.log
 tests/               Tests unitaires pytest
 demo.py              Scénario de démonstration
+  daily_log.py       DailyLog : le journal d'une journée
+  monthly_log.py     MonthlyLog : calendrier et tâches d'un mois
 ```
 
 Chaque entrée est identifiée par un `id` unique (UUID) : deux tâches peuvent
@@ -117,6 +166,7 @@ Projet réalisé en binôme dans le cadre d'un cours de développement Python.
 | `complete_task(id)` / `abandon_task(id)` | Termine ou abandonne une tâche |
 | `migrate_task(id, date)` | Migre une tâche vers une date ultérieure |
 | `schedule_task(id, date)` | Planifie une tâche dans le journal du futur (Future Log) |
+| `entries` | Copie de toutes les entrées |
 
 ### Affichage (`bujo.display`)
 
@@ -149,6 +199,7 @@ Toutes les exceptions héritent de `BujoError` :
 - **Exceptions dédiées** héritant de `BujoError` : l'utilisateur peut les attraper toutes d'un coup, ou une par une.
 - **Journaux d'exécution** : la bibliothèque ne configure jamais les journaux seule (bonne pratique) ; c'est l'application qui appelle `setup_logging`.
 - **Qualité** : tests pytest avec une couverture d'au moins 90 %, style PEP 8 avec flake8, docstrings vérifiées par interrogate, le tout contrôlé par la CI.
+- **Daily Log et Monthly Log sont des vues** : ils ne stockent rien, ils lisent et écrivent dans un seul `Journal`. Il n'y a donc jamais deux copies d'une même entrée qui se contredisent.
 
 ## Conventions de travail
 
