@@ -44,33 +44,8 @@ print(format_entries(journal.entries_for_day(date.today())))
 
 Un scénario complet est fourni : `python demo.py`.
 
-### Signifiants (`bujo.entries.Signifier`)
 
-`Signifier.PRIORITY` (`*`) et `Signifier.IDEA` (`!`). Sur toute entrée :
-`add_signifier(s)`, `remove_signifier(s)` et la propriété `signifiers` (lecture seule).
-Une tâche migrée garde ses signifiants.
-
-### Daily Log (`bujo.daily_log.DailyLog`)
-
-| Méthode | Effet |
-| --- | --- |
-| `DailyLog(journal, jour)` | Vue du journal sur un jour (aujourd'hui par défaut) |
-| `add_task`, `add_note`, `add_event` | Ajoutent une entrée à ce jour |
-| `entries`, `pending_tasks()` | Entrées du jour, tâches à faire |
-| `migrate_pending(jour)` | Migre les tâches non terminées (le lendemain par défaut) |
-| `render()` | Titre daté puis entrées avec leurs symboles |
-
-### Monthly Log (`bujo.monthly_log.MonthlyLog`)
-
-| Méthode | Effet |
-| --- | --- |
-| `MonthlyLog(journal, année, mois)` | Vue du journal sur un mois |
-| `calendar` | Événements du mois triés par date puis par heure |
-| `tasks`, `pending_tasks()` | Tâches du mois, tâches à faire |
-| `migrate_pending()` | Migre les tâches non terminées vers le 1er du mois suivant |
-| `render()` | Calendrier puis tâches du mois |
-
-**Daily Log, Monthly Log et migration**
+### Daily Log, Monthly Log et migration
 
 ```python
 from datetime import time
@@ -87,7 +62,8 @@ log.add_event("Dentiste", time(14, 30))
 
 print(log.render())
 log.migrate_pending()                        # tâches non terminées -> demain
-print(MonthlyLog(journal, 2026, 12).render())
+print(MonthlyLog(journal, 2026, 12).render()) 
+```
 
 ## Les symboles du rapid logging
 
@@ -106,16 +82,30 @@ print(MonthlyLog(journal, 2026, 12).render())
 ## Structure du projet
 
 ```
-bujo/
-  entries.py         Entry (abstraite), Task, Event, Note, TaskState
-  journal.py         Journal : stockage et actions sur les entrées
-  display.py         Affichage avec les symboles du rapid logging
-  exceptions.py      Exceptions personnalisées
-  logging_config.py  Logs : debug.log et error.log
-tests/               Tests unitaires pytest
-demo.py              Scénario de démonstration
-  daily_log.py       DailyLog : le journal d'une journée
-  monthly_log.py     MonthlyLog : calendrier et tâches d'un mois
+ bujo/                      Le package (code de la bibliothèque)
+    __init__.py              Exports publics
+    entries.py               Entry (abstraite), Task, Event, Note, TaskState, Signifier
+    journal.py               Journal : stockage et actions sur les entrées
+    daily_log.py             DailyLog : le journal d'une journée
+    monthly_log.py           MonthlyLog : calendrier et tâches d'un mois
+    display.py               Affichage avec les symboles du rapid logging
+    exceptions.py            Exceptions personnalisées
+    logging_config.py        Logs : debug.log et error.log
+  tests/                     Tests unitaires pytest
+    test_entries.py          Entrées et cycle de vie des tâches
+    test_journal.py          Journal
+    test_daily_log.py        Daily Log
+    test_monthly_log.py      Monthly Log
+    test_migration.py        Migration d'un jour ou d'un mois vers le suivant
+    test_signifiers.py       Signifiants
+    test_display.py          Affichage
+    test_logging_config.py   Configuration des logs
+  logs/                      Fichiers de logs produits par demo.py
+  .github/workflows/ci.yml   Pipeline CI (flake8, interrogate, pytest)
+  demo.py                    Scénario de démonstration
+  environment.yml            Environnement conda
+  requirements.txt           Dépendances
+  pytest.ini, .flake8        Configuration de pytest et de flake8
 ```
 
 Chaque entrée est identifiée par un `id` unique (UUID) : deux tâches peuvent
@@ -134,11 +124,6 @@ interrogate -v --fail-under 100 bujo demo.py    # docstrings partout
 Ces trois vérifications sont exécutées automatiquement par GitHub Actions
 à chaque push (`.github/workflows/ci.yml`).
 
-## Équipe
-- Noam Edwards
-- Emmanuel Agbavor
-
-Projet réalisé en binôme dans le cadre d'un cours de développement Python.
 
 ## API
 
@@ -146,7 +131,7 @@ Projet réalisé en binôme dans le cadre d'un cours de développement Python.
 
 | Classe | Rôle | Éléments principaux |
 | --- | --- | --- |
-| `Entry` | Classe de base abstraite : identifiant unique, nom, description, dates | `id`, `name`, `description`, `created_at`, `log_date`, `symbol` |
+| `Entry` | Classe de base abstraite : identifiant unique, nom, description, dates, signifiants | `id`, `name`, `description`, `created_at`, `log_date`, `symbol`, `signifiers`, `add_signifier()`, `remove_signifier()` |
 | `Task` | Tâche avec un état (`TaskState`) | `state`, `complete()`, `abandon()`, `migrate(date)`, `schedule(date)`, `origin_id`, `scheduled_for` |
 | `Event` | Événement daté, avec une heure facultative | `event_date`, `event_time` |
 | `Note` | Information à retenir, sans état | |
@@ -175,6 +160,32 @@ Projet réalisé en binôme dans le cadre d'un cours de développement Python.
 | `legend()` | Renvoie la clé des symboles |
 | `format_entry(entry)` | Met en forme une entrée avec son symbole |
 | `format_entries(entries)` | Met en forme plusieurs entrées, une par ligne |
+
+### Signifiants (`bujo.entries.Signifier`)
+
+`Signifier.PRIORITY` (`*`) et `Signifier.IDEA` (`!`). Sur toute entrée :
+`add_signifier(s)`, `remove_signifier(s)` et la propriété `signifiers` (lecture seule).
+Une tâche migrée garde ses signifiants.
+
+### Daily Log (`bujo.daily_log.DailyLog`)
+
+| Méthode | Effet |
+| --- | --- |
+| `DailyLog(journal, jour)` | Vue du journal sur un jour (aujourd'hui par défaut) |
+| `add_task`, `add_note`, `add_event` | Ajoutent une entrée à ce jour |
+| `entries`, `pending_tasks()` | Entrées du jour, tâches à faire |
+| `migrate_pending(jour)` | Migre les tâches non terminées (le lendemain par défaut) |
+| `render()` | Titre daté puis entrées avec leurs symboles |
+
+### Monthly Log (`bujo.monthly_log.MonthlyLog`)
+
+| Méthode | Effet |
+| --- | --- |
+| `MonthlyLog(journal, année, mois)` | Vue du journal sur un mois |
+| `calendar` | Événements du mois triés par date puis par heure |
+| `tasks`, `pending_tasks()` | Tâches du mois, tâches à faire |
+| `migrate_pending()` | Migre les tâches non terminées vers le 1er du mois suivant |
+| `render()` | Calendrier puis tâches du mois |
 
 ### Journaux d'exécution et erreurs
 
@@ -205,3 +216,9 @@ Toutes les exceptions héritent de `BujoError` :
 
 - Messages de commit en français, avec un préfixe : `feat:`, `fix:`, `docs:`, `test:`, `ci:`.
 - Une branche par fonctionnalité (`feature/...`, `docs/...`), une Pull Request relue par l'autre, et une CI verte avant de fusionner.
+
+## Équipe
+- Noam Edwards
+- Emmanuel Agbavor
+
+Projet réalisé en binôme dans le cadre d'un cours de développement Python.
